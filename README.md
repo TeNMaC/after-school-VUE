@@ -1,48 +1,18 @@
-# after-school-vue
+# M00957658 — After School Lessons Vue App
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 + Vite frontend for CST3144. Uses the native `fetch()` API for lessons, backend search, teachers, order checkout, and space updates.
 
-## Recommended IDE Setup
+## Run locally
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+```bash
+npm ci
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+The Vite development proxy sends `/lessons`, `/orders`, and `/teachers` to your local Express API at `http://127.0.0.1:3000`.
 
-```sh
-npm run build
-```
+## GitHub Pages
 
-### Lint with [ESLint](https://eslint.org/)
+The production Vite base is `/after-school-VUE/` and the repository includes an Actions deployment workflow. Before publishing, create repository Actions variable `VITE_API_BASE_URL` with your actual live Render origin (e.g. `https://m00957658-after-school.onrender.com`, excluding `/lessons`). In GitHub repository Settings → Pages, choose GitHub Actions as the deployment source, then push and let the workflow publish `dist/`.
 
-```sh
-npm run lint
-```
+The main project README lists the required source and deployment links.
