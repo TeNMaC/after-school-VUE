@@ -90,9 +90,10 @@ h1 {
 }
 .view-cart-button {
   z-index: 2;
-  flex-shrink: 0; }
+  flex-shrink: 0;
+}
 
-  .lesson-search {
+.lesson-search {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -114,4 +115,203 @@ h1 {
   background: #202c27;
   color: white;
   cursor: pointer;
+}
+
+.view-cart-button {
+  padding: 14px 22px;
+  border: 1px solid #202c27;
+  background: #202c27;
+  color: #fffdf7;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 #ec7847;
+}
+.cart-badge {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ec7847;
+  color: #202c27;
+}
+main { min-height: 360px; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 26px;
+  border-top: 2px solid #202c27;
+  border-bottom: 1px solid #202c27;
+}
+.toolbar-heading { flex: 1 1 180px; }
+.toolbar-heading h2, .cart-heading h2 {
+  margin: 0 0 6px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+.toolbar-heading p, .cart-heading p {
+  margin: 0;
+  color: #536356;
+  font-size: 14px;
+}
+.toolbar label {
+  display: grid;
+  gap: 6px;
+  color: #36443a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.toolbar select, .checkout-form input {
+  min-width: 180px;
+  padding: 12px 14px;
+  border: 1px solid #8d9b89;
+  background: #fffdf7;
+  color: #202c27;
+  border-radius: 3px;
+}
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 24px;
+}
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 14px 20px;
+  background: #fffdf7;
+  border: 1px solid #202c27;
+  box-shadow: 5px 5px 0 #d0d8c3;
+}
+.lesson-image {
+  width: 100%;
+  height: 190px;
+  display: block;
+  object-fit: cover;
+  background: #dfe6c4;
+}
+.lesson-image.placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 70px;
+}
+.lesson-card h3 {
+  margin: 3px 0 0;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+.lesson-card p { margin: 0; }
+.location, .spaces { color: #536356; }
+.lesson-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid #dce3d5;
+}
+.price { font-size: 21px; font-weight: 700; }
+.low-spaces { color: #bd3c28; font-weight: 700; }
+.add-button, .checkout-button {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  margin-top: auto;
+  background: #202c27;
+  border: 1px solid #202c27;
+  color: white;
+  font-weight: 700;
+}
+.add-button:hover:not(:disabled), .checkout-button:hover:not(:disabled),
+.view-cart-button:hover:not(:disabled) { background: #3a5241; }
+.cart-panel {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid #202c27;
+  background: #fffdf7;
+}
+.cart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.secondary-button, .delete-button, .empty-button {
+  padding: 10px 14px;
+  border: 1px solid #202c27;
+  background: transparent;
+  color: #202c27;
+  font-weight: 700;
+}
+.delete-button { color: #a23523; border-color: #a23523; }
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid #d6dfd0;
+}
+.cart-image {
+  width: 96px;
+  height: 80px;
+  flex: none;
+  object-fit: cover;
+  background: #dfe6c4;
+}
+.cart-image.placeholder { display: grid; place-items: center; font-size: 36px; }
+.cart-item-info { flex: 1 1 auto; min-width: 0; }
+.cart-item-info h3 { margin: 0 0 8px; font-size: 20px; }
+.cart-item-info p { margin: 3px 0; }
+.cart-item-end { display: grid; justify-items: end; gap: 14px; }
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 2px solid #202c27;
+  font-size: 23px;
+}
+.checkout-form {
+  display: grid;
+  gap: 11px;
+  padding: 22px;
+  background: #edf0e6;
+}
+.checkout-form h2 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 28px; }
+.checkout-form label { font-weight: 700; }
+.checkout-form input { width: 100%; min-width: 0; }
+.cart-actions { display: flex; justify-content: space-between; gap: 14px; margin-top: 16px; }
+.cart-actions .checkout-button { width: auto; margin-top: 0; flex: 1; }
+.error-message, .success-message, .empty-results {
+  padding: 14px 18px;
+  margin: 12px 0 24px;
+  border-left: 4px solid #a23523;
+  background: #fff6f1;
+}
+.success-message { border-color: #557b42; background: #e6efdc; }
+.empty-results { border-color: #8d9b89; background: #edf0e6; }
+footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid #8d9b89; font-size: 13px; color: #536356; }
+@media (max-width: 700px) {
+  .page { width: min(100% - 30px, 1300px); padding-top: 18px; }
+  .header { min-height: 0; flex-direction: column; padding: 30px 25px; margin-bottom: 32px; }
+  h1 { font-size: clamp(46px, 10vw, 75px); }
+  .toolbar { padding: 20px 0; }
+  .lesson-search { width: 100%; }
+  .lesson-search input { flex: 1 1 100%; }
+  .cart-heading { align-items: flex-start; flex-direction: column; }
+  .cart-item { gap: 12px; }
+  .cart-image { width: 72px; height: 72px; }
+  .cart-item-end { align-self: stretch; }
+  .cart-actions { flex-direction: column; }
 }
