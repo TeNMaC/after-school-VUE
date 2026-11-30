@@ -5,7 +5,8 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "/after-school-VUE/" : "/",
   plugins: [
     vue(),
     vueDevTools()
@@ -24,10 +25,15 @@ export default defineConfig({
         changeOrigin: true
       },
 
+      '/teachers': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true
+      },
+
       '/orders': {
         target: 'http://127.0.0.1:3000',
         changeOrigin: true
       }
     }
   }
-})
+}))

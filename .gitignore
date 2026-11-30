@@ -1,4 +1,4 @@
-# Logs
+// Logs //
 logs
 *.log
 npm-debug.log*
@@ -14,7 +14,8 @@ dist-ssr
 coverage
 *.local
 
-# Editor directories and files
+// Directories //
+
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -28,17 +29,13 @@ coverage
 
 .eslintcache
 
-# Cypress
+//  Cypress //
+
 /cypress/videos/
 /cypress/screenshots/
 
-# Vitest
+// Vitest //
 __screenshots__/
 
-# Vite
+// Vite //
 *.timestamp-*-*.mjs
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
