@@ -23,6 +23,14 @@ interface ApiLesson {
   currency?: string
 }
 
+interface Teacher {
+  id: number
+  firstName: string
+  lastName: string
+  lessonIds: number[]
+}
+
+
 interface CartItem {
   lessonId: number
   lesson: Lesson
@@ -35,15 +43,41 @@ const images = import.meta.glob('./images/*.webp', {
   import: 'default'
 }) as Record<string, string>
 
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+
 const lessons = ref<Lesson[]>([])
 const searchQuery = ref('')
 const matchingLessonIds = ref<number[] | null>(null)
 const searchError = ref('')
 const lessonError = ref('')
 
+const teachers = ref<Teacher[]>([])
+const selectedTeacherId = ref<number | ''>('')
+const teacherError = ref('')
+
+async function loadTeachers() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/teachers`)
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`)
+    }
+
+    const data: Teacher[] = await response.json()
+    teachers.value = data
+    teacherError.value = ''
+  } catch (error) {
+    teacherError.value = 'Unable to load teachers'
+    console.error('Teacher loading failed:', error)
+  }
+}
+
+onMounted(loadTeachers)
+
 async function loadLessons() {
   try {
-    const response = await fetch('/lessons')
+    const response = await fetch(`${API_BASE_URL}/lessons`)
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`)
@@ -81,7 +115,7 @@ async function searchLessons() {
 
   try {
     const response = await fetch(
-      `/lessons?q=${encodeURIComponent(query)}`
+      `${API_BASE_URL}/lessons?q=${encodeURIComponent(query)}`
     )
 
     if (!response.ok) {
@@ -137,13 +171,24 @@ const sortedLessons = computed(() => {
 
     return direction === 'desc' ? -result : result
   })
-
+  
   const matchingIds = matchingLessonIds.value
+  const selectedTeacher = teachers.value.find(
+    teacher => teacher.id === selectedTeacherId.value
+  )
 
-  return matchingIds === null
-    ? sorted
-    : sorted.filter(lesson => matchingIds.includes(lesson.id))
+  return sorted.filter(lesson => {
+    const matchesSearch =
+      matchingIds === null || matchingIds.includes(lesson.id)
+
+    const matchesTeacher =
+      selectedTeacherId.value === '' ||
+      Boolean(selectedTeacher?.lessonIds.includes(lesson.id))
+
+    return matchesSearch && matchesTeacher
+  })
 })
+
 
 const cartCount = computed(() =>
   cart.value.reduce((total, item) => total + item.quantity, 0)
@@ -244,7 +289,7 @@ async function checkout() {
   }))
 
   try {
-    const response = await fetch('/orders', {
+    const response = await fetch(`${API_BASE_URL}/orders`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -277,7 +322,7 @@ async function checkout() {
     const updates = await Promise.allSettled(
       purchasedItems.map(async item => {
         const updateResponse = await fetch(
-          `/lessons/${item.lessonId}`,
+          `${API_BASE_URL}/lessons/${item.lessonId}`,
           {
             method: 'PUT',
             headers: {
@@ -525,10 +570,24 @@ async function checkout() {
             </button>
           </div>
 
-          <div>
+          <div class="toolbar-heading">
             <h2>Available Lessons</h2>
             <p>Choose a lesson to get started.</p>
           </div>
+
+          <label for="teacher-filter">
+            Teacher:
+            <select id="teacher-filter" v-model.number="selectedTeacherId">
+              <option value="">All Teachers</option>
+              <option
+                v-for="teacher in teachers"
+                :key="teacher.id"
+                :value="teacher.id"
+              >
+                {{ teacher.firstName }} {{ teacher.lastName }}
+              </option>
+            </select>
+          </label>
 
           <label for="sort">
             Sort by:
@@ -580,11 +639,15 @@ async function checkout() {
           {{ searchError }}
         </p>
 
+        <p v-if="teacherError" class="error-message" role="alert">
+          {{ teacherError }}
+        </p>
+
         <p
-          v-if="matchingLessonIds !== null && sortedLessons.length === 0"
-          class="error-message"
+          v-if="sortedLessons.length === 0 && !lessonError && !teacherError"
+          class="empty-results"
         >
-          No lessons found for your search.
+          No lessons match the selected filters.
         </p>
 
         <section class="lesson-grid">
